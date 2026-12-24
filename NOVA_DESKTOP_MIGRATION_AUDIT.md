@@ -53,6 +53,7 @@ The strongest fit is to retain its native desktop shell and carefully reviewed c
 ## Security review flags before feature migration
 
 - The source Nova defaults include founder identity values in client-side code. Treat these as display/routing hints only; privileged access must be checked by the authenticated server using verified identity and environment-managed allowlists.
+- The current Firestore rules also contain a fixed list of verified founder email addresses. Before a private owner-only desktop release, reconcile that list with the intended owner account, remove obsolete entries, and test access with both the owner and a non-owner account. Do not expose or repeat those addresses in documentation or logs.
 - The source server has authenticated API routes and server-side Gemini configuration. Preserve the server-side key boundary and audit every route before exposing it to a desktop client.
 - Review Firebase rules and authentication behavior specifically for Electron. The current website's browser session and persistence fallback must not be copied blindly.
 - Never place Gemini, NASA, Meta/WhatsApp, Firebase Admin, OAuth client secrets, or other private credentials in the packaged desktop app, source control, logs, crash reports or exported diagnostics.
